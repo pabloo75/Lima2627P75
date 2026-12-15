@@ -1,0 +1,358 @@
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #2a2540;
+    background: #f4f1fa;
+}
+
+/* Un elemento con todos sus hijos flotados mide 0 de alto: esto lo arregla */
+.cabecera::after, .contenedor::after, .artista-fila::after {
+    content: "";
+    display: block;
+    clear: both;
+}
+
+/* ---------- Cabecera (sticky) ---------- */
+.cabecera {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    padding: 12px 24px;
+    background: #1b1f3b;
+}
+
+.logo {
+    float: left;
+    color: #ff7a59;
+    font-size: 22px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-decoration: none;
+    line-height: 40px;
+}
+
+.logo img {
+    width: 40px;
+    height: 40px;
+    margin-right: 10px;
+    vertical-align: middle;
+}
+
+.menu {
+    float: right;
+    line-height: 40px;
+}
+
+.menu a {
+    display: inline-block;
+    margin-left: 22px;
+    color: #d9d5ee;
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+    transition: color 0.2s, border-color 0.2s;
+}
+
+.menu a:hover {
+    color: white;
+    border-bottom-color: #ff7a59;
+}
+
+/* ---------- Banner con imagen de fondo ---------- */
+.banner {
+    position: relative;
+    height: 400px;
+    background-image: url("img/hero.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    /* PRUEBA: background-attachment: fixed;  (efecto parallax) */
+}
+
+/* Capa oscura semitransparente */
+.banner::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    background: #1b1f3b66;
+}
+
+.banner-texto {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90%;
+    text-align: center;
+    color: white;
+}
+
+.banner-texto h1 { margin: 0; font-size: 46px; letter-spacing: 2px; }
+.banner-texto p  { margin: 10px 0 22px; font-size: 18px; }
+
+.boton {
+    display: inline-block;
+    padding: 12px 30px;
+    border: none;
+    border-radius: 25px;
+    color: white;
+    font-size: 16px;
+    background: #ff7a59;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.2s, background-color 0.2s;
+}
+
+.boton:hover {
+    transform: scale(1.08);
+    background-color: #e8603f;
+}
+
+/* ---------- Maquetación a dos columnas (float) ---------- */
+.contenedor {
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+#principal {
+    float: left;
+    width: calc(75% - 15px);
+    margin-right: 30px;
+}
+
+#lateral {
+    float: left;
+    width: calc(25% - 15px);
+}
+
+h2 {
+    display: table;
+    margin: 0 0 18px;
+    padding-bottom: 4px;
+    color: #6c3fc5;
+    border-bottom: 3px solid #ff7a59;
+}
+
+section { margin-bottom: 35px; }
+
+/* ---------- Tarjetas de artistas ---------- */
+#artistas::after {
+    content: "";
+    display: block;
+    clear: both;
+}
+
+.artista {
+    float: left;
+    width: calc((100% - 40px) / 3);
+    margin-right: 20px;
+    overflow: hidden;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #00000018;
+    transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.artista:nth-of-type(3) { margin-right: 0; }
+
+.artista:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 26px #00000030;
+}
+
+.foto {
+    position: relative;
+    overflow: hidden;
+}
+
+.foto img {
+    display: block;
+    width: 100%;
+    height: 170px;
+    object-fit: cover;
+    transition: transform 0.4s;
+}
+
+.artista:hover .foto img { transform: scale(1.1); }
+
+.insignia {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    padding: 3px 10px;
+    border-radius: 5px;
+    color: white;
+    font-size: 11px;
+    font-weight: bold;
+    background: #e24b4a;
+}
+
+.favorito {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 50%;
+    color: #c0392b;
+    font-size: 15px;
+    background: white;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.favorito:hover {
+    color: white;
+    background: #e24b4a;
+}
+
+.info { padding: 12px 15px 15px; }
+.info h3 { margin: 0 0 4px; font-size: 17px; }
+.info p  { margin: 0; font-size: 13px; color: #6b6685; }
+
+/* ---------- Tablas ---------- */
+#programa { clear: both; }
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+}
+
+caption {
+    padding-bottom: 6px;
+    text-align: left;
+    font-size: 14px;
+    color: #6b6685;
+}
+
+th, td {
+    padding: 10px;
+    border: 1px solid #d9d5ee;
+    text-align: center;
+}
+
+thead th {
+    color: white;
+    background: #1b1f3b;
+}
+
+tbody tr:nth-child(even) { background: #f4f1fa; }
+
+tbody tr { transition: background-color 0.15s; }
+tbody tr:hover { background: #ffe3d9; }
+
+.largo   { background: #e1d9f7; color: #3c2a78; font-weight: bold; }
+.descanso { background: #fdebd0; color: #6b3a07; font-weight: bold; }
+
+/* ---------- Formulario ---------- */
+fieldset {
+    margin: 0 0 18px;
+    padding: 15px 20px 5px;
+    border: 1px solid #d9d5ee;
+    border-radius: 10px;
+    background: white;
+}
+
+legend { padding: 0 8px; color: #6b6685; }
+
+ul { margin: 0; padding: 0; list-style: none; }
+form li { margin-bottom: 15px; }
+label { display: block; margin-bottom: 5px; font-size: 14px; }
+
+input, select {
+    width: 100%;
+    padding: 9px 12px;
+    border: 1px solid #cfc9e6;
+    border-left: 6px solid grey;
+    border-radius: 6px;
+    font-size: 15px;
+    background: white;
+    outline: none;
+}
+
+input:required:valid   { border-left-color: #639922; }
+input:required:invalid { border-left-color: #e24b4a; }
+input:optional         { border-left-color: grey; }
+
+input:focus, select:focus {
+    border-top-color: #ef9f27;
+    border-right-color: #ef9f27;
+    border-bottom-color: #ef9f27;
+}
+
+.enviar { background: #6c3fc5; }
+.enviar:hover { background-color: #5430a0; }
+
+/* ---------- Lateral ---------- */
+.caja {
+    padding: 18px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #00000018;
+}
+
+.caja h3 { margin: 0 0 12px; color: #6c3fc5; }
+
+.eventos li {
+    position: relative;
+    left: 0;
+    margin-bottom: 8px;
+    padding: 9px 12px;
+    border-radius: 6px;
+    font-size: 14px;
+    background: #f4f1fa;
+    cursor: pointer;
+    transition: left 0.2s, background-color 0.2s;
+}
+
+.eventos li:hover {
+    left: 10px;
+    background: #e1d9f7;
+}
+
+/* ---------- Pie con imagen de fondo que se repite ---------- */
+.pie {
+    clear: both;
+    padding: 40px 20px;
+    text-align: center;
+    color: #1b1f3b;
+    font-weight: bold;
+    background-image: url("img/patron.png");
+    background-repeat: repeat;
+    border-top: 4px solid #ff7a59;
+    /* PRUEBA: background-repeat: repeat-x;  o  no-repeat; */
+}
+
+/* ---------- Botón flotante ---------- */
+.arriba {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    color: white;
+    font-size: 24px;
+    line-height: 46px;
+    text-align: center;
+    text-decoration: none;
+    background: #6c3fc5;
+    box-shadow: 0 4px 12px #00000040;
+    transition: transform 0.2s, background-color 0.2s;
+}
+
+.arriba:hover {
+    transform: translateY(-4px);
+    background: #ff7a59;
+}
+
+#artistas, #programa, #contacto, #entradas { scroll-margin-top: 80px; }

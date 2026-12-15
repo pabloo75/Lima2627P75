@@ -1,0 +1,35 @@
+*{
+    box-sizing: border-box;
+}
+
+body{
+    margin: 1em;
+}
+
+a{
+    display: block;
+}
+
+ul{
+    display : flex;
+    list-style: none;
+    border: 1px solid black;
+    background-color: pink;
+    
+}
+
+
+nav a{
+    display: block;
+    border: 1px solid black;
+    text-decoration: none;
+}
+
+#nav1 ul{
+    padding: 0;
+    justify-content: flex-start;
+}
+
+#nav2 ul{
+    justify-content: flex-end;
+}

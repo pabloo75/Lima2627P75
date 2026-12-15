@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Festival Sonora 2027</title>
+    <link rel="stylesheet" href="diseno.css">
+</head>
+<body>
+
+    <header id="inicio" class="cabecera">
+        <a href="#inicio" class="logo"><img src="img/logo.png" alt="">SONORA</a>
+        <nav class="menu">
+            <a href="#inicio">Inicio</a>
+            <a href="#artistas">Artistas</a>
+            <a href="#programa">Programa</a>
+            <a href="#entradas">Entradas</a>
+            <a href="#contacto">Contacto</a>
+        </nav>
+    </header>
+
+    <section class="banner">
+        <div class="banner-texto">
+            <h1>FESTIVAL SONORA 2027</h1>
+            <p>14 – 16 de agosto · Vigo</p>
+            <a href="#entradas" class="boton">Comprar entradas</a>
+        </div>
+    </section>
+
+    <div class="contenedor">
+
+        <main id="principal">
+
+            <section id="artistas">
+                <h2>Artistas</h2>
+                <article class="artista">
+                    <div class="foto">
+                        <img src="img/artista1.jpg" alt="Los Faroles">
+                        <span class="insignia">HEADLINER</span>
+                        <button class="favorito" title="Favorito">♥</button>
+                    </div>
+                    <div class="info">
+                        <h3>Los Faroles</h3>
+                        <p>Indie rock · Sábado</p>
+                    </div>
+                </article>
+                <article class="artista">
+                    <div class="foto">
+                        <img src="img/artista2.jpg" alt="Mar de Fondo">
+                        <button class="favorito" title="Favorito">♥</button>
+                    </div>
+                    <div class="info">
+                        <h3>Mar de Fondo</h3>
+                        <p>Folk atlántico · Viernes</p>
+                    </div>
+                </article>
+                <article class="artista">
+                    <div class="foto">
+                        <img src="img/artista3.jpg" alt="Dúo Norte">
+                        <button class="favorito" title="Favorito">♥</button>
+                    </div>
+                    <div class="info">
+                        <h3>Dúo Norte</h3>
+                        <p>Pop electrónico · Sábado</p>
+                    </div>
+                </article>
+            </section>
+
+            <section id="programa">
+                <h2>Programa</h2>
+                <table>
+                    <caption>Escenario principal</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Hora</th>
+                            <th scope="col">Viernes</th>
+                            <th scope="col">Sábado</th>
+                            <th scope="col">Domingo</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row">18:00</th>
+                            <td>Banda Alba</td>
+                            <td rowspan="2" class="largo">Los Faroles (2 h)</td>
+                            <td>Cora</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">19:30</th>
+                            <td>Mar de Fondo</td>
+                            <td>Tribu</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">21:00</th>
+                            <td colspan="3" class="descanso">Descanso y cena</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">22:00</th>
+                            <td>All Stars</td>
+                            <td>Dúo Norte</td>
+                            <td>Cierre</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <section id="contacto">
+                <h2>Inscríbete</h2>
+                <form action="" method="POST">
+                    <fieldset>
+                        <legend>Datos personales</legend>
+                        <ul>
+                            <li>
+                                <label for="nombre">Nombre:</label>
+                                <input type="text" id="nombre" name="nombre" required
+                                       pattern="[A-ZÁÉÍÓÚÑ][a-záéíóúñü ]{2,29}">
+                            </li>
+                            <li>
+                                <label for="correo">Correo:</label>
+                                <input type="email" id="correo" name="correo" required>
+                            </li>
+                            <li>
+                                <label for="edad">Edad:</label>
+                                <input type="number" id="edad" name="edad" min="16" max="99" required>
+                            </li>
+                            <li>
+                                <label for="telefono">Teléfono (opcional):</label>
+                                <input type="tel" id="telefono" name="telefono" pattern="[0-9]{9}">
+                            </li>
+                            <li>
+                                <label for="tipo">Tipo de entrada:</label>
+                                <select id="tipo" name="tipo">
+                                    <option>Entrada de un día</option>
+                                    <option selected>Abono completo</option>
+                                    <option>VIP</option>
+                                </select>
+                            </li>
+                        </ul>
+                    </fieldset>
+                    <button type="submit" class="boton enviar">Enviar</button>
+                </form>
+            </section>
+
+        </main>
+
+        <aside id="lateral">
+            <section id="entradas" class="caja">
+                <h3>Entradas</h3>
+                <table>
+                    <thead>
+                        <tr><th scope="col">Tipo</th><th scope="col">Precio</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Día</td><td>25 €</td></tr>
+                        <tr><td>Abono</td><td>60 €</td></tr>
+                        <tr><td>VIP</td><td>120 €</td></tr>
+                    </tbody>
+                </table>
+            </section>
+            <section class="caja">
+                <h3>Próximos eventos</h3>
+                <ul class="eventos">
+                    <li>Pre-fiesta, 5 ago</li>
+                    <li>Taller de batería</li>
+                    <li>Concierto solidario</li>
+                    <li>Rueda de prensa</li>
+                </ul>
+            </section>
+        </aside>
+
+    </div>
+
+    <footer id="final" class="pie">
+        © 2027 Festival Sonora · Vigo, Galicia
+    </footer>
+
+    <a href="#inicio" class="arriba" title="Volver arriba">↑</a>
+
+</body>
+</html>

@@ -1,0 +1,47 @@
+*{
+    box-sizing: border-box;
+}
+body{
+    margin: 0 auto;
+}
+
+.banner{
+    background: url(hero.jpg) no-repeat 10px right center;
+}
+
+
+
+a.logo{
+    color: rgba(255, 102, 0, 0.74);
+
+}
+
+header{
+    background-color: #1b1f3b;
+    position: sticky;
+    top:0px;
+    width: 100%;
+    height: 10vh;
+
+}
+.logo{
+    font-size: 20px;
+}
+
+.logo img{
+    width: 40px;
+    height: 40px;
+}
+
+.menu{
+    position:absolute;
+    width: 400px;
+    height: 30px;  
+    top:20px;
+    left: 600px;
+
+}
+
+.menu a{
+    color:#b1afc8;
+}
